@@ -1,4 +1,4 @@
-package main.java.com.biblioteca.view;
+package com.biblioteca.view;
 
 public interface LibraryView {
 

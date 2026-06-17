@@ -1,9 +1,11 @@
-package com.biblioteca.feminista;
+package com.biblioteca;
+import com.biblioteca.config.DBManager;
 
-import javax.ws.rs.ApplicationPath;
-import javax.ws.rs.core.Application;
 
-@ApplicationPath("app")
-public class App extends Application {
+public class App {
+ public static void main(String[] args) {
+    DBManager.getConnection();
 
+ }
+    
 }
