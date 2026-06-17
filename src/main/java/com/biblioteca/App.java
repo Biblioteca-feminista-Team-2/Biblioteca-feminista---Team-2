@@ -7,5 +7,4 @@ public class App {
     DBManager.getConnection();
 
  }
-    
 }
