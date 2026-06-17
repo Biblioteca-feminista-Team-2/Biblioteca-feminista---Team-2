@@ -1,4 +1,4 @@
-package com.biblioteca.feminista;
+package com.biblioteca.controller;
 
 import java.time.LocalDateTime;
 import javax.enterprise.context.RequestScoped;
@@ -11,7 +11,7 @@ import javax.ws.rs.Path;
 @Path("hello")
 @RequestScoped
 @Controller
-public class HelloController {
+public class BookController {
 
     @Inject
     Models models;
