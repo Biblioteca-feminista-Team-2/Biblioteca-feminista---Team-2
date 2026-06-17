@@ -59,3 +59,55 @@ Sigue estos pasos para ejecutar el proyecto en tu entorno local:
 * Tener instalado y en ejecución **PostgreSQL**.
 * Tener instalado **Maven**.
 
+## Diagrama entidad-relación
+
+```mermaid
+erDiagram
+  ESTADOS ||--o{ LIBROS : tiene
+  LIBROS ||--o{ LIBRO_GENERO : tiene
+  GENEROS ||--o{ LIBRO_GENERO : clasifica
+  LIBROS ||--o{ LIBRO_IDIOMA : tiene
+  IDIOMAS ||--o{ LIBRO_IDIOMA : aparece_en
+  LIBROS ||--o{ LIBRO_AUTORA : tiene
+  AUTORAS ||--o{ LIBRO_AUTORA : escribe
+
+  LIBROS {
+    int id_libro PK
+    string isbn
+    string titulo
+    string descripcion
+    date fecha_publicacion
+    string editorial
+    int paginas
+    int id_estado FK
+  }
+  ESTADOS {
+    int id_estado PK
+    string nombre_estado
+  }
+  GENEROS {
+    int id_genero PK
+    string nombre_genero
+  }
+  IDIOMAS {
+    int id_idioma PK
+    string nombre_idioma
+  }
+  AUTORAS {
+    int id_autora PK
+    string nombre_autora
+  }
+  LIBRO_GENERO {
+    int id_libro PK_FK
+    int id_genero PK_FK
+  }
+  LIBRO_IDIOMA {
+    int id_libro PK_FK
+    int id_idioma PK_FK
+  }
+  LIBRO_AUTORA {
+    int id_libro PK_FK
+    int id_autora PK_FK
+  }
+```
+
